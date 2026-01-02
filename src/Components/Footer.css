@@ -1,0 +1,110 @@
+.contact {
+  background: #e0def7;
+  background: linear-gradient(90deg, #f7f7fd55 0%, #f7f7fd 50%, #f7f7fd55 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.contact .input {
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 8px;
+  display: flex;
+}
+.contact .input input {
+  border: none;
+  outline: none;
+  font-size: 18px;
+  flex: 1;
+}
+.contact .input button {
+  background-color: #7065f0;
+  color: #f7f7fd;
+  padding: 12px 40px;
+  outline: none;
+  border: none;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.contact h3 {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+.contact p {
+  font-size: 14px;
+  font-weight: 400;
+  margin-bottom: 20px;
+  letter-spacing: .2px;
+  color: #333;
+}
+.footer-content {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 20px;
+}
+
+.footer-content .footer-links {
+  display: flex;
+  flex-direction: column;
+}
+.footer-content .footer-links h4 {
+  text-transform: uppercase;
+}
+
+.footer-content .footer-links a {
+  text-decoration: none;
+  color: #000929;
+  transition: all 0.5s ease-in-out;
+}
+
+.footer-content .footer-links a:hover {
+  color: #0009a7;
+}
+
+.footer-content .footer-links .divide {
+    width: 100%;
+    height: 3px;
+    background-color: #888;
+}
+.footer .footer-close {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+}
+
+@media (max-width: 768px) {
+  .contact h3 {
+    margin: 6px 0px;
+    font-size: 15px;
+  }
+  .contact p {
+    margin: 0;
+  }
+  .contact .input {
+    margin: 7px 0px;
+    width: 80%;
+  }
+  .contact .input button {
+    padding: 5px 8px;
+    font-size: 15px;
+  }
+  .footer-content {
+    flex-direction: column;
+    align-items: center;
+  }
+  .footer-content .footer-links {
+    margin-bottom: 20px;
+    align-items: center;
+  }
+}
+
+@media (min-width: 760px) {
+  .contact {
+    margin: 0;
+  }
+}

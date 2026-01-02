@@ -1,0 +1,78 @@
+/* bento grid layout */
+
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  padding: 20px ;
+  background: #f9f9ff;
+  margin: 40px auto;
+}
+.main-benefit {
+  /* grid-column: ; */
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: rgba(90, 90, 91, 0.06) 0px 7px 29px 0px;
+  background-color: #A8A2;
+  border: 1px solid #E0DEF7;
+
+}
+.main-benefit h3 {
+  font-size: 28px;
+  font-weight: 600;
+  margin: 15px 20px 5px 20px;
+}
+.main-benefit p {
+  font-size: 16px;
+  color: #333;
+  margin: 10px 20px;
+}
+.main-benefit button {
+  background-color: #100A55;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin: 10px 20px;
+  width: fit-content;
+  text-transform: uppercase;
+  font-weight: 600;
+
+}
+.main-benefit img {
+  width: 100%;
+  object-fit: contain;
+  margin-top: 20px;
+  border-radius: 8px;
+}
+.sub-benefits {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.benefit-item {
+  background: #fff;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: rgba(90, 90, 91, 0.06) 0px 7px 29px 0px;
+}
+.benefit-item h4 {
+  font-size: 20px;
+  font-weight: 700;
+}
+.benefit-item p {
+  font-size: 14px;
+  color: #555;
+  margin-top: 8px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .benefits {
+    grid-template-columns: 1fr;
+  }
+  .main-benefit {
+    grid-column: span 1;
+  }
+}

@@ -1,0 +1,22 @@
+.layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    justify-content: center;
+}
+.layout-header {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-bottom: 1px solid #dee2e6;
+}
+.layout-main {
+    flex: 1;
+    padding: 20px;
+    background-color: #ffffff;
+}
+.layout-footer {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-top: 1px solid #dee2e6;
+    text-align: center;
+}

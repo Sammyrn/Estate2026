@@ -1,0 +1,180 @@
+.resources {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 20px 60px;
+  font-family: var(--font-family, Inter, system-ui, Arial);
+  color: #222;
+}
+
+.resources-hero {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background: linear-gradient(90deg, #f7fafc, #ffffff);
+  padding: 28px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.resources-hero h1 {
+  margin: 0 0 8px 0;
+  font-size: 28px;
+}
+
+.resources-hero p {
+  margin: 0;
+  color: #555;
+}
+
+.resources-controls {
+  margin: 18px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.filter-btn {
+  background: #f0f2f5;
+  border: 1px solid #e5e7eb;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.filter-btn.active {
+  background: #2563eb;
+  color: #fff;
+  border-color: #1e40af;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.resource-card {
+  border: 1px solid #e9eef4;
+  border-radius: 8px;
+  padding: 14px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.resource-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+}
+
+.resource-type {
+  background: #eef2ff;
+  color: #3730a3;
+  padding: 4px 8px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+.resource-category {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.resource-title {
+  margin: 0;
+  font-size: 16px;
+}
+
+.resource-desc {
+  margin: 0;
+  color: #4b5563;
+  font-size: 14px;
+}
+
+.resource-actions {
+  margin-top: auto;
+  display: flex;
+  gap: 8px;
+}
+
+.btn {
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  padding: 8px 12px;
+  border-radius: 6px;
+  text-decoration: none;
+  color: #111827;
+  font-size: 14px;
+}
+
+.btn.primary,
+.btn[aria-label="Contact Support"] {
+  background: #2563eb;
+  color: #fff;
+  border-color: #1e40af;
+}
+
+.btn.secondary {
+  background: #f8fafc;
+}
+
+.resources-faq {
+  margin-top: 28px;
+}
+
+.faq-list {
+  margin-top: 12px;
+  display: grid;
+  gap: 8px;
+}
+
+.faq-item {
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.faq-q {
+  width: 100%;
+  background: #fff;
+  border: none;
+  padding: 12px 14px;
+  text-align: left;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.faq-a {
+  padding: 12px 14px;
+  background: #f8fafc;
+  color: #374151;
+}
+
+.resources-cta {
+  margin-top: 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px dashed #e6eef8;
+}
+
+.muted { color: #6b7280; }
+
+@media (max-width: 560px) {
+  .resources-hero { flex-direction: column; align-items: flex-start; }
+  .resources-cta { flex-direction: column; align-items: flex-start; }
+}

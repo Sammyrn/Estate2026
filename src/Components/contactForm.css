@@ -1,0 +1,30 @@
+.container {
+  width: 100%;
+  max-width: 700px;
+  margin: 15px 4px;
+}
+.contact-form {
+  display: flex;
+  flex-direction: column;
+}
+.contact-form .text-input {
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid #00000011;
+  outline: none;
+  background-color: #fff;
+  border-radius: 12px;
+  margin: 10px 0px;
+}
+.contact-form button {
+  padding: 10px 20px;
+  outline: none;
+  border: none;
+  background-color: #7065f0;
+  border-radius: 30px;
+  color: #fff;
+  box-shadow: #00000011 1px 5px;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
