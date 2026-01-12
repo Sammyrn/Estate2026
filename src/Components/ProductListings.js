@@ -1,25 +1,47 @@
 import "./ProductListings.css";
 import listings from "../data/listings.json";
-import { Link, useNavigate } from "react-router-dom";
-import { useState } from "react";
-import { Icon } from "../assets/Icon";
+import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+// import { Icon } from "../assets/Icon";
 import ListingCard from "./ListingCard";
+import useFilterStore from "../store/useFilterStore";
+import { propertyStatuses } from "../data/listingsInfo";
 
 const ProductListings = () => {
-  const [option, setOption] = useState("Buy");
-  const options = ["Buy", "Rent"];
+  const featuredListings = listings.filter((prd) => prd.isFeatured === true);
+  const [featuredFilteredListings, setFeaturedFilteredListings] =
+    useState(featuredListings);
+
+  const { location, propertyType, status, setStatus } = useFilterStore();
+  const [isApplying, setIsApplying] = useState(false);
 
   const navigate = useNavigate();
+  const applyFilters = (e) => {
+    if (e && e.preventDefault) e.preventDefault();
+    setIsApplying(true);
+    // small delay to simulate processing / provide disabled state feedback
+    setTimeout(() => {
+      const q = location.trim().toLowerCase();
+      const results = featuredFilteredListings.filter((item) => {
+        const matchLocation =
+          !q ||
+          (item.location && item.location.toLowerCase().includes(q)) ||
+          (item.address && item.address.toLowerCase().includes(q));
+        const matchType =
+          propertyType === "All" ||
+          item.propertyType === propertyType ||
+          item.type === propertyType;
+        const matchStatus = status === "All" || item.status === status;
+        return matchLocation && matchType && matchStatus;
+      });
+      setFeaturedFilteredListings(results);
+      setIsApplying(false);
+    }, 150);
+  };
 
-  const FeaturedListing = listings.filter((prd) => prd.isFeatured === true);
-  const BuyListings = FeaturedListing.filter(
-    (prd) => prd.status === "For Sale"
-  );
-  const RentListings = FeaturedListing.filter(
-    (prd) => prd.status === "For Rent"
-  );
-
-  const product = option === "Buy" ? BuyListings : RentListings;
+  useEffect(() => {
+    applyFilters();
+  }, [location, propertyType, status]);
 
   return (
     <div className="product-listings">
@@ -28,11 +50,11 @@ const ProductListings = () => {
       {/*Filter controls */}
       <div className="control-row">
         <div className="product-controls">
-          {options.map((btn) => (
+          {propertyStatuses.map((btn) => (
             <button
               key={btn}
-              onClick={() => setOption(btn)}
-              className={option === btn && "active"}
+              onClick={() => setStatus(btn)}
+              className={status === btn && "active"}
             >
               {btn}
             </button>
@@ -40,19 +62,25 @@ const ProductListings = () => {
         </div>
 
         <div className="product-search">
-          <div className="icon">
+          <p>{isApplying && "is applying..."}</p>
+          <p>{featuredFilteredListings.length} found</p>
+          {/* <div className="icon">
             <Icon name={"search"} />
           </div>
-          <input placeholder="Search.." type="text" />
+          <input placeholder="Search.." type="text" /> */}
         </div>
       </div>
 
       {/*Products controls */}
 
       <div id="listings" className="listings-container">
-        {product.map((item, i) => (
-          <ListingCard item={item} key={i} />
-        ))}
+        {featuredFilteredListings.length ? (
+          featuredFilteredListings.map((item, i) => (
+            <ListingCard item={item} key={i} />
+          ))
+        ) : (
+          <p>No products found. Click the button below to load more</p>
+        )}
       </div>
 
       <button onClick={() => navigate("/properties")} className="browse-btn">

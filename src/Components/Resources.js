@@ -97,7 +97,7 @@ const Resources = () => {
 
       <footer className="resources-cta">
         <p>Need more help? Contact our support or request a custom guide.</p>
-        <a href="#" className="btn primary">
+        <a href="#contact" className="btn primary">
           Contact Support
         </a>
       </footer>

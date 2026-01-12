@@ -13,6 +13,7 @@
 .product-listings h2 {
   font-size: 32px;
   font-weight: 600;
+  margin: 0px;
 }
 
 .product-listings h3 {
@@ -32,7 +33,6 @@
   gap: 20px;
   width: 80%;
 }
-
 
 .browse-btn {
   background-color: #000929;
@@ -67,6 +67,7 @@
   background-color: #e8e8e8;
   font-size: 18px;
   border-radius: 6px;
+  color: #000929;
   cursor: pointer;
 }
 .product-search {
@@ -106,5 +107,3 @@
     width: 100%;
   }
 }
-
-

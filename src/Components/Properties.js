@@ -2,15 +2,20 @@ import listings from "../data/listings.json";
 import "./Properties.css";
 import ListingCard from "./ListingCard";
 import { Icon } from "../assets/Icon";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import useFilterStore from "../store/useFilterStore";
+import { propertyLocations, propertyStatuses, propertyTypes } from "../data/listingsInfo";
 
 const Properties = () => {
-  const propertyTypes = ["All", "House", "Land"];
-  const propertyStatus = ["All", "For Sale", "For Rent"];
 
-  const [location, setLocation] = useState("");
-  const [propertyType, setPropertyType] = useState("All");
-  const [status, setStatus] = useState("All");
+  const {
+    location,
+    setLocation,
+    propertyType,
+    setPropertyType,
+    status,
+    setStatus,
+  } = useFilterStore();
   const [filteredListings, setFilteredListings] = useState(listings);
   const [isApplying, setIsApplying] = useState(false);
 
@@ -44,19 +49,27 @@ const Properties = () => {
     setFilteredListings(listings);
   };
 
+  useEffect(() => {
+    applyFilters();
+  }, [])
+  
   return (
     <div className="Properties">
       <form className="quick-search" onSubmit={applyFilters}>
         <div className="search-item">
           <label htmlFor="location">Location</label>
-          <input
+          <select
             id="location"
             className="input"
-            type="text"
             value={location}
             onChange={(e) => setLocation(e.target.value)}
-            placeholder="Enter location"
-          />
+          >
+            {propertyLocations.map((itm) => (
+              <option key={itm} value={itm}>
+                {itm}
+              </option>
+            ))}
+          </select>
         </div>
 
         <div className="search-item">
@@ -83,7 +96,7 @@ const Properties = () => {
             value={status}
             onChange={(e) => setStatus(e.target.value)}
           >
-            {propertyStatus.map((s) => (
+            {propertyStatuses.map((s) => (
               <option key={s} value={s}>
                 {s}
               </option>
@@ -96,21 +109,31 @@ const Properties = () => {
             <Icon name={"filter"} />
             <p>{isApplying ? "Applying..." : "Apply Filters"}</p>
           </button>
-          <button type="button" className="header-button clear" onClick={clearFilters}>
+          <button
+            type="button"
+            className="header-button clear"
+            onClick={clearFilters}
+          >
             Clear
           </button>
         </div>
       </form>
 
-      <h1>Browse Properties</h1>
-      <p className="results-count">{filteredListings.length} properties found</p>
+      <h2>Browse Properties</h2>
+      <p className="results-count">
+        {filteredListings.length} properties found
+      </p>
 
       <div className="product-listings">
         <div className="listings-container">
           {filteredListings.length ? (
-            filteredListings.map((item) => <ListingCard item={item} key={item.id} />)
+            filteredListings.map((item) => (
+              <ListingCard item={item} key={item.id} />
+            ))
           ) : (
-            <div className="empty-state">No properties found matching your filters.</div>
+            <div className="empty-state">
+              No properties found matching your filters.
+            </div>
           )}
         </div>
       </div>

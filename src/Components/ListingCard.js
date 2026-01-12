@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { Icon } from "../assets/Icon";
 // import "./ProductListings.css";
 import "./ListingCard.css";
 

@@ -2,7 +2,6 @@ import { useParams } from "react-router-dom";
 import "./ListingDetails.css";
 import listings from "../data/listings.json";
 import ContactForm from "./ContactForm";
-import { Icon } from "../assets/Icon";
 import { useState } from "react";
 
 const ListingDetails = () => {

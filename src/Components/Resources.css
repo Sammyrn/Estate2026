@@ -1,6 +1,6 @@
 .resources {
   max-width: 1100px;
-  margin: 40px auto;
+  margin: 100px auto;
   padding: 0 20px 60px;
   font-family: var(--font-family, Inter, system-ui, Arial);
   color: #222;
@@ -10,8 +10,8 @@
   display: flex;
   align-items: center;
   gap: 24px;
-  background: linear-gradient(90deg, #f7fafc, #ffffff);
-  padding: 28px;
+  /* background: linear-gradient(90deg, #f7fafc, #ffffff); */
+  padding: 28px 0px;
   border-radius: 8px;
   margin-bottom: 20px;
 }
@@ -44,12 +44,14 @@
   padding: 6px 10px;
   border-radius: 6px;
   cursor: pointer;
+  border: none;
+  outline: none;
+  margin: 10px 0px;
 }
 
 .filter-btn.active {
-  background: #2563eb;
+  background: #7065f0;
   color: #fff;
-  border-color: #1e40af;
 }
 
 .cards-grid {
@@ -118,9 +120,8 @@
 
 .btn.primary,
 .btn[aria-label="Contact Support"] {
-  background: #2563eb;
+  background: #7065f0;
   color: #fff;
-  border-color: #1e40af;
 }
 
 .btn.secondary {

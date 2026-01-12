@@ -1,37 +1,53 @@
 import "./Header.css";
+import useFilterStore from "../store/useFilterStore";
+import { propertyLocations, propertyTypes } from "../data/listingsInfo";
 
 const Header = () => {
-  // property types
-  const propertyTypes = ["House", "Apartment", "Land"];
+  const { location, setLocation, propertyType, setPropertyType } = useFilterStore();
+
   return (
     <div className="Header">
       <header className="App-header">
         <div className="header-content">
-          <h1>Buy, rent, or sell your property easily</h1>
-          <p>A great platform to buy, sell or even rent out properties.</p>
-
+          <div className="header-text">
+            <h1>Buy, rent, or sell your property easily</h1>
+            <p>A great platform to buy, sell or even rent out properties.</p>
+          </div>
           {/* Quick search controls */}
           <div className="quick-search">
             <div className="search-item">
               <label>Location</label>
-              <input
+              <select
+                id="location"
                 className="input"
-                type="text"
-                value={"Yenagoa NG"}
-                placeholder="Enter location"
-              />
-            </div>
-            <div className="search-item">
-              <label>Property Type</label>
-              <select className="input" placeholder="Enter property type">
-                {propertyTypes.map((type, index) => (
-                  <option key={index} value={type}>
-                    {type}
+                value={location}
+                onChange={(e) => setLocation(e.target.value)}
+              >
+                {propertyLocations.map((itm) => (
+                  <option key={itm} value={itm}>
+                    {itm}
                   </option>
                 ))}
               </select>
             </div>
-            <a href="#listings"  className="header-button">Browse Properties</a>
+            <div className="search-item">
+              <label>Property Type</label>
+              <select
+            id="propertyType"
+            className="input"
+            value={propertyType}
+            onChange={(e) => setPropertyType(e.target.value)}
+          >
+            {propertyTypes.map((type) => (
+              <option key={type} value={type}>
+                {type}
+              </option>
+            ))}
+          </select>
+            </div>
+            <a href="#listings" className="header-button">
+              Browse Properties
+            </a>
           </div>
         </div>
         <div className="header-img">

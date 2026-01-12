@@ -1,9 +1,19 @@
-.Properties{
-    margin-top: 100px;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    justify-content: center;
-    align-items: center;
+.Properties {
+  margin-top: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+}
+.listings-container {
+    padding: 20px 0px;
+}
+h2 {
+    margin: 0px;
 }
 
+.results-count {
+    margin: 0px;
+    letter-spacing: 0.5px;
+}

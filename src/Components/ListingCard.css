@@ -53,6 +53,19 @@
 
 @media (max-width: 600px) {
   .product-listings .product-card {
-    width: 100%;
+    width: 90%;
+    margin: 0 auto;
+  }
+  .product-listings .product-card .product-img {
+    height: 150px;
+  }
+  .product-listings .product-card .product-details h3 {
+    font-size: 16px;
+  }
+  .product-listings .product-card .product-details .price {
+    font-size: 14px;
+  }
+  .product-listings .product-card .product-details .bottom p {
+    font-size: 12px;
   }
 }
