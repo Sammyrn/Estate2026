@@ -4,6 +4,22 @@
   transition: all ease-in-out .3s;
 }
 
+:root {
+  /* These match the palette already used across the app (Header, Navbar,
+     buttons, links) — reuse them for anything new so styling stays consistent. */
+  --color-primary: #7065f0;
+  --color-primary-dark: #5a50d6;
+  --color-secondary: #000929;
+  --color-text: #333;
+  --color-muted: #666;
+  --color-bg-light: #f7f7fd;
+  --color-bg-tint: #7065f011;
+  --color-border: #00000011;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-pill: 30px;
+}
+
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',

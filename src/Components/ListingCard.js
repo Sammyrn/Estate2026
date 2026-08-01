@@ -20,15 +20,15 @@ const ListingCard = ({ item }) => {
           <div className="divide" />
           <div className="bottom">
             <div className="bottom-item">
-              <img src="bed.png" alt="beds" />
+              <img src="/bed.png" alt="beds" />
               <p>{item.bedrooms ?? "N/A"} bedrooms</p>
             </div>
             <div className="bottom-item">
-              <img src="bathtub.png" alt="bathrooms" />
+              <img src="/bathtub.png" alt="bathrooms" />
               <p>{item.bathrooms ?? "N/A"} bathrooms</p>
             </div>
             <div className="bottom-item">
-              <img src="set-square.png" alt="area" />
+              <img src="/set-square.png" alt="area" />
               <p>{item.area ?? "N/A"}</p>
             </div>
           </div>

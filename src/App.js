@@ -7,16 +7,23 @@ import ProductListings from "./Components/ProductListings";
 import Benefits from "./Components/Benefits";
 import ListingDetails from "./Components/ListingDetails";
 import Properties from "./Components/Properties";
-import Resources from "./Components/Resources";
+import About from "./Components/About";
+import Privacy from "./Components/Privacy";
+import Terms from "./Components/Terms";
+import NotFound from "./Components/NotFound";
+import usePageTitle from "./hooks/usePageTitle";
 
 
-const LandingPage = () => (
-  <>
-    <Header />
-    <Benefits />
-    <ProductListings />
-  </>
-);
+const LandingPage = () => {
+  usePageTitle();
+  return (
+    <>
+      <Header />
+      <Benefits />
+      <ProductListings />
+    </>
+  );
+};
 
 function App() {
   return (
@@ -28,8 +35,10 @@ function App() {
           <Route path="/property/:id" element={<ListingDetails />} />
           {/* Add any other neccessary routes */}
           <Route path="/properties" element={<Properties />} />
-          <Route path="/resources" element={<Resources />} />
-
+          <Route path="/about" element={<About />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/terms" element={<Terms />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </div>
       <Footer />

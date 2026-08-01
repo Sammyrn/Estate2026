@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import "./Resources.css";
 import { resources, faqs } from "../data/resources";
+import usePageTitle from "../hooks/usePageTitle";
 
 const ResourceCard = ({ r }) => (
   <article className="resource-card">
@@ -34,6 +35,7 @@ const FAQItem = ({ q, onToggle, open }) => (
 );
 
 const Resources = () => {
+  usePageTitle("Resources & FAQs");
   const [filter, setFilter] = useState("All");
   const [openFaq, setOpenFaq] = useState(null);
 

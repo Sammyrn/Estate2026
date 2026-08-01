@@ -3,16 +3,17 @@ import "./ListingDetails.css";
 import listings from "../data/listings.json";
 import ContactForm from "./ContactForm";
 import { useState } from "react";
+import usePageTitle from "../hooks/usePageTitle";
 
 const ListingDetails = () => {
   const { id } = useParams();
   const listing = listings.find((item) => item.id === parseInt(id));
   const [selectedImage, setSelectedImage] = useState(0);
+  usePageTitle(listing ? listing.name : "Listing not found");
 
   if (!listing) {
     return <div>Listing not found</div>;
   }
-  console.log(listing);
 
   return (
     <div className="listing-details">
@@ -99,7 +100,7 @@ const ListingDetails = () => {
         </div>
       </div>
       <div className="contact">
-        <ContactForm />
+        <ContactForm listing={listing} />
       </div>
     </div>
   );

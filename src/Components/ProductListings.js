@@ -1,14 +1,15 @@
 import "./ProductListings.css";
 import listings from "../data/listings.json";
 import { useNavigate } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 // import { Icon } from "../assets/Icon";
 import ListingCard from "./ListingCard";
 import useFilterStore from "../store/useFilterStore";
 import { propertyStatuses } from "../data/listingsInfo";
 
+const featuredListings = listings.filter((prd) => prd.isFeatured === true);
+
 const ProductListings = () => {
-  const featuredListings = listings.filter((prd) => prd.isFeatured === true);
   const [featuredFilteredListings, setFeaturedFilteredListings] =
     useState(featuredListings);
 
@@ -16,13 +17,16 @@ const ProductListings = () => {
   const [isApplying, setIsApplying] = useState(false);
 
   const navigate = useNavigate();
-  const applyFilters = (e) => {
-    if (e && e.preventDefault) e.preventDefault();
+
+  const applyFilters = useCallback(() => {
     setIsApplying(true);
     // small delay to simulate processing / provide disabled state feedback
-    setTimeout(() => {
+    const timer = setTimeout(() => {
       const q = location.trim().toLowerCase();
-      const results = featuredFilteredListings.filter((item) => {
+      // Always filter from the full featured set, not the previous
+      // filtered result, so changing a filter never permanently narrows
+      // what's available to the other filters.
+      const results = featuredListings.filter((item) => {
         const matchLocation =
           !q ||
           (item.location && item.location.toLowerCase().includes(q)) ||
@@ -37,11 +41,12 @@ const ProductListings = () => {
       setFeaturedFilteredListings(results);
       setIsApplying(false);
     }, 150);
-  };
+    return () => clearTimeout(timer);
+  }, [location, propertyType, status]);
 
   useEffect(() => {
-    applyFilters();
-  }, [location, propertyType, status]);
+    return applyFilters();
+  }, [applyFilters]);
 
   return (
     <div className="product-listings">
@@ -54,7 +59,7 @@ const ProductListings = () => {
             <button
               key={btn}
               onClick={() => setStatus(btn)}
-              className={status === btn && "active"}
+              className={status === btn ? "active" : ""}
             >
               {btn}
             </button>
@@ -75,8 +80,8 @@ const ProductListings = () => {
 
       <div id="listings" className="listings-container">
         {featuredFilteredListings.length ? (
-          featuredFilteredListings.map((item, i) => (
-            <ListingCard item={item} key={i} />
+          featuredFilteredListings.map((item) => (
+            <ListingCard item={item} key={item.id} />
           ))
         ) : (
           <p>No products found. Click the button below to load more</p>

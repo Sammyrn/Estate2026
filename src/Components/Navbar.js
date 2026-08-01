@@ -1,6 +1,9 @@
 import "./Navbar.css";
 import { Icon } from "../assets/Icon";
 import { useState } from "react";
+import { Link } from "react-router-dom";
+import { SITE_NAME } from "../config";
+
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const links = [
@@ -8,25 +11,36 @@ const Navbar = () => {
     { name: "Buy", path: "/properties" },
     { name: "Sell", path: "#contact" },
     { name: "Manage Property", path: "#contact" },
-    { name: "Resources", path: "/resources" },
+    { name: "About", path: "/about" },
   ];
+
+  const closeMenu = () => setMenuOpen(false);
+
+  const renderLink = (link, index) =>
+    link.path.startsWith("#") ? (
+      <li key={index}>
+        <a href={link.path} onClick={closeMenu}>
+          {link.name}
+        </a>
+      </li>
+    ) : (
+      <li key={index}>
+        <Link to={link.path} onClick={closeMenu}>
+          {link.name}
+        </Link>
+      </li>
+    );
 
   return (
     <nav className="navbar">
       <div className="navbar-left">
-        <a href="/">
+        <Link to="/">
           <div className="navbar-logo">
-            <img src="./Frame.png" alt="L-img" />
-            <h1>Logo</h1>
+            <img src="/Frame.png" alt="L-img" />
+            <h1>{SITE_NAME}</h1>
           </div>
-        </a>
-        <ul className="navbar-links">
-          {links.map((link, index) => (
-            <li key={index}>
-              <a href={link.path}>{link.name}</a>
-            </li>
-          ))}
-        </ul>
+        </Link>
+        <ul className="navbar-links">{links.map(renderLink)}</ul>
       </div>
       <div className="navbar-right">
         {/* <button className="navbarBtn">Donate</button> */}
@@ -41,24 +55,13 @@ const Navbar = () => {
       </div>
 
       {/* Mobile menu */}
-      <div className={`mobile-menu ${menuOpen && "open"}`}>
+      <div className={`mobile-menu ${menuOpen ? "open" : ""}`}>
         <div className="close">
-          <div
-            onClick={() => {
-              setMenuOpen(!menuOpen);
-            }}
-            className="closeBtn"
-          >
+          <div onClick={closeMenu} className="closeBtn">
             <Icon name={"cancel"} />
           </div>
         </div>
-        <ul className="mobile-navbar-links">
-          {links.map((link, index) => (
-            <li key={index}>
-              <a href={link.path}>{link.name}</a>
-            </li>
-          ))}
-        </ul>
+        <ul className="mobile-navbar-links">{links.map(renderLink)}</ul>
         {/* <button className="mobile-navbarBtn">Donate</button> */}
       </div>
     </nav>

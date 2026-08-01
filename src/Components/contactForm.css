@@ -28,3 +28,13 @@
   font-weight: 800;
   cursor: pointer;
 }
+.contact-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.form-success {
+  padding: 16px;
+  border-radius: 12px;
+  background-color: #7065f011;
+  border: 1px solid #7065f033;
+}

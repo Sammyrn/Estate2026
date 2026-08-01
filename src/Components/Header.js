@@ -16,13 +16,14 @@ const Header = () => {
           {/* Quick search controls */}
           <div className="quick-search">
             <div className="search-item">
-              <label>Location</label>
+              <label htmlFor="location">Location</label>
               <select
                 id="location"
                 className="input"
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
               >
+                <option value="">All Locations</option>
                 {propertyLocations.map((itm) => (
                   <option key={itm} value={itm}>
                     {itm}
@@ -31,19 +32,19 @@ const Header = () => {
               </select>
             </div>
             <div className="search-item">
-              <label>Property Type</label>
+              <label htmlFor="propertyType">Property Type</label>
               <select
-            id="propertyType"
-            className="input"
-            value={propertyType}
-            onChange={(e) => setPropertyType(e.target.value)}
-          >
-            {propertyTypes.map((type) => (
-              <option key={type} value={type}>
-                {type}
-              </option>
-            ))}
-          </select>
+                id="propertyType"
+                className="input"
+                value={propertyType}
+                onChange={(e) => setPropertyType(e.target.value)}
+              >
+                {propertyTypes.map((type) => (
+                  <option key={type} value={type}>
+                    {type}
+                  </option>
+                ))}
+              </select>
             </div>
             <a href="#listings" className="header-button">
               Browse Properties
@@ -51,7 +52,7 @@ const Header = () => {
           </div>
         </div>
         <div className="header-img">
-          <img src="./heroHouse.png" className="App-logo" alt="logo" />
+          <img src="/heroHouse.png" className="App-logo" alt="logo" />
         </div>
       </header>
     </div>

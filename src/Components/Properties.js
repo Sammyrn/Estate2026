@@ -2,11 +2,13 @@ import listings from "../data/listings.json";
 import "./Properties.css";
 import ListingCard from "./ListingCard";
 import { Icon } from "../assets/Icon";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import useFilterStore from "../store/useFilterStore";
 import { propertyLocations, propertyStatuses, propertyTypes } from "../data/listingsInfo";
+import usePageTitle from "../hooks/usePageTitle";
 
 const Properties = () => {
+  usePageTitle("Browse Properties");
 
   const {
     location,
@@ -19,28 +21,32 @@ const Properties = () => {
   const [filteredListings, setFilteredListings] = useState(listings);
   const [isApplying, setIsApplying] = useState(false);
 
-  const applyFilters = (e) => {
-    if (e && e.preventDefault) e.preventDefault();
-    setIsApplying(true);
-    // small delay to simulate processing / provide disabled state feedback
-    setTimeout(() => {
-      const q = location.trim().toLowerCase();
-      const results = listings.filter((item) => {
-        const matchLocation =
-          !q ||
-          (item.location && item.location.toLowerCase().includes(q)) ||
-          (item.address && item.address.toLowerCase().includes(q));
-        const matchType =
-          propertyType === "All" ||
-          item.propertyType === propertyType ||
-          item.type === propertyType;
-        const matchStatus = status === "All" || item.status === status;
-        return matchLocation && matchType && matchStatus;
-      });
-      setFilteredListings(results);
-      setIsApplying(false);
-    }, 150);
-  };
+  const applyFilters = useCallback(
+    (e) => {
+      if (e && e.preventDefault) e.preventDefault();
+      setIsApplying(true);
+      // small delay to simulate processing / provide disabled state feedback
+      const timer = setTimeout(() => {
+        const q = location.trim().toLowerCase();
+        const results = listings.filter((item) => {
+          const matchLocation =
+            !q ||
+            (item.location && item.location.toLowerCase().includes(q)) ||
+            (item.address && item.address.toLowerCase().includes(q));
+          const matchType =
+            propertyType === "All" ||
+            item.propertyType === propertyType ||
+            item.type === propertyType;
+          const matchStatus = status === "All" || item.status === status;
+          return matchLocation && matchType && matchStatus;
+        });
+        setFilteredListings(results);
+        setIsApplying(false);
+      }, 150);
+      return () => clearTimeout(timer);
+    },
+    [location, propertyType, status]
+  );
 
   const clearFilters = () => {
     setLocation("");
@@ -50,8 +56,8 @@ const Properties = () => {
   };
 
   useEffect(() => {
-    applyFilters();
-  }, [])
+    return applyFilters();
+  }, [applyFilters]);
   
   return (
     <div className="Properties">
@@ -64,6 +70,7 @@ const Properties = () => {
             value={location}
             onChange={(e) => setLocation(e.target.value)}
           >
+            <option value="">All Locations</option>
             {propertyLocations.map((itm) => (
               <option key={itm} value={itm}>
                 {itm}

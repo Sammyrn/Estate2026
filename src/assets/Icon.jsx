@@ -76,13 +76,28 @@ export const Icon = ({ name, color, size }) => {
         />
       </svg>
     );
+  if (name === "facebook")
+    return (
+      <svg
+        role="img"
+        className="w-7 cursor-pointer"
+        stroke={color || "currentColor"}
+        fill={color || "currentColor"}
+        viewBox="0 0 24 24"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <title>Facebook</title>
+        <path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009 3.3 3.3 0 0 0-1.098.156 1.9 1.9 0 0 0-1.077 1.166c-.115.315-.163.667-.163 1.087v1.571h3.578l-.454 3.667h-3.124v7.98H9.101z" />
+      </svg>
+    );
+
   if (name === "tiktok")
     return (
       <svg
         role="img"
         className="w-7 cursor-pointer"
-        stroke="white"
-        fill="white"
+        stroke={color || "currentColor"}
+        fill={color || "currentColor"}
         viewBox="0 0 24 24"
         xmlns="http://www.w3.org/2000/svg"
       >
@@ -96,8 +111,8 @@ export const Icon = ({ name, color, size }) => {
       <svg
         role="img"
         className="w-7 cursor-pointer"
-        stroke="white"
-        fill="white"
+        stroke={color || "currentColor"}
+        fill={color || "currentColor"}
         viewBox="0 0 24 24"
         xmlns="http://www.w3.org/2000/svg"
       >
@@ -110,8 +125,8 @@ export const Icon = ({ name, color, size }) => {
       <svg
         role="img"
         className="w-7 cursor-pointer"
-        stroke="white"
-        fill="white"
+        stroke={color || "currentColor"}
+        fill={color || "currentColor"}
         viewBox="0 0 24 24"
         xmlns="http://www.w3.org/2000/svg"
       >
