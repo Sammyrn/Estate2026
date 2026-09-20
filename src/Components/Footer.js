@@ -1,8 +1,8 @@
-import { useState } from "react";
 import "./Footer.css";
 import { Icon } from "../assets/Icon";
 import { buildWhatsAppLink } from "../utils/whatsapp";
-import { SITE_WHATSAPP_NUMBER, SITE_NAME, SITE_SOCIALS } from "../config";
+import { SITE_WHATSAPP_NUMBER, SITE_NAME, SITE_SOCIALS, STAYBAY_NAME } from "../config";
+import { Link } from "react-router-dom";
 
 const socialIconList = [
   {
@@ -30,24 +30,9 @@ const socialIconList = [
 ].filter((s) => s.url);
 
 const Footer = () => {
-  const [email, setEmail] = useState("");
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!email) return;
-    const message = `Hi, I'm a landlord interested in listing my property. You can reach me at: ${email}`;
-    const link = buildWhatsAppLink(SITE_WHATSAPP_NUMBER, message);
-    window.open(link, "_blank", "noopener,noreferrer");
-    setEmail("");
-  };
-
   const scheduleViewingLink = buildWhatsAppLink(
     SITE_WHATSAPP_NUMBER,
     "Hi, I'd like to schedule a viewing for a property."
-  );
-  const listPropertyLink = buildWhatsAppLink(
-    SITE_WHATSAPP_NUMBER,
-    "Hi, I'm a landlord and I'd like to list a property."
   );
 
   return (
@@ -56,17 +41,10 @@ const Footer = () => {
         <p>No spam promise</p>
         <h2>Are you a landlord?</h2>
         <p>Discover ways to increase your home's value and get listed</p>
-        <form className="input" onSubmit={handleSubmit}>
-          <input
-            type="email"
-            placeholder="Enter your email address"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
-          <button type="submit">Continue on WhatsApp</button>
-        </form>
-        <p>We'll open WhatsApp so you can chat with us directly</p>
+        <Link to="/list-property" className="contact-cta">
+          List your property
+        </Link>
+        <p>Web form, WhatsApp, or a printable form — whichever works for you</p>
       </div>
 
       <footer className="footer">
@@ -88,6 +66,7 @@ const Footer = () => {
           <div className="footer-links">
             <h4>Properties</h4>
             <a href="/properties">Browse Properties</a>
+            <Link to="/stays">{STAYBAY_NAME} Short Stays</Link>
             <a href={scheduleViewingLink} target="_blank" rel="noopener noreferrer">
               Schedule a Viewing
             </a>
@@ -95,9 +74,7 @@ const Footer = () => {
 
           <div className="footer-links">
             <h4>Landlords</h4>
-            <a href={listPropertyLink} target="_blank" rel="noopener noreferrer">
-              List a Property
-            </a>
+            <Link to="/list-property">List a Property</Link>
           </div>
 
           <div className="footer-links">

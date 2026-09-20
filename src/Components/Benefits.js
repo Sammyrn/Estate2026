@@ -20,7 +20,7 @@ const benefitItems = [
   {
     img: "./mapMarker.png",
     title: "Local expertise",
-    text: "Browse properties by neighborhood with insights from agents who know the area.",
+    text: "Browse properties by neighborhood with local insight from our team.",
   },
 ];
 

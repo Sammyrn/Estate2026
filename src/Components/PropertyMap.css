@@ -1,0 +1,7 @@
+.property-map-wrap {
+  margin: 16px 0;
+}
+
+.property-map-wrap .leaflet-container {
+  border-radius: 12px;
+}

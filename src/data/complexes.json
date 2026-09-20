@@ -1,0 +1,11 @@
+[
+  {
+    "id": "sunrise-court",
+    "name": "Sunrise Court",
+    "location": "Etegwe",
+    "address": "Sunrise Court, Etegwe Road, Etegwe",
+    "description": "A gated block of flats in Etegwe. Units are let individually — browse what's currently available below.",
+    "amenities": ["Gated compound", "Shared generator", "Borehole", "24-hour security", "Parking space"],
+    "images": ["/house2.png", "/house.jpeg"]
+  }
+]

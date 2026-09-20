@@ -16,14 +16,14 @@ const About = () => {
       <p className="lede">
         We help people find houses, land, and apartments to rent or buy across
         Bayelsa State — without the usual stress of unverified listings and
-        agents who go quiet.
+        no one answering your messages.
       </p>
 
       <p>
-        Every property listed here is checked by us before it goes live.
-        We work directly with landlords and trusted local agents across
-        Yenagoa, Opolo, Amarata, Swali, Etegwe, Ogbia and surrounding areas,
-        so what you see is what's actually available.
+        Every property listed here is checked by our team before it goes live.
+        We work directly with landlords across Yenagoa, Opolo, Amarata, Swali,
+        Etegwe, Ogbia and surrounding areas, so what you see is what's
+        actually available.
       </p>
 
       <div className="about-highlights">
@@ -37,7 +37,7 @@ const About = () => {
         </div>
         <div className="about-highlight">
           <h3>Direct contact</h3>
-          <p>Message the agent for a listing directly on WhatsApp.</p>
+          <p>Message us directly on WhatsApp about any listing.</p>
         </div>
       </div>
 

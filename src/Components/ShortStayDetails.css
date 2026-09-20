@@ -1,0 +1,63 @@
+.staybay-details {
+  padding: 40px 20px;
+  max-width: 90%;
+  margin: 50px auto;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 30px;
+}
+
+.staybay-details-main {
+  flex: 2;
+}
+
+.staybay-details-tag {
+  display: inline-block;
+  background-color: #000929;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.staybay-details-price span {
+  color: #7065f0;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.staybay-details-subprice {
+  font-size: 0.9rem;
+  color: #666;
+  font-weight: 500;
+}
+
+/* .detail-list is a vertical list of booking facts, distinct from the
+   horizontal pill layout (.box ul) used elsewhere for amenities/features. */
+.detail-list {
+  list-style: none;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  padding: 4px 0 !important;
+}
+
+.detail-list li {
+  font-size: 0.92rem;
+  color: #333;
+}
+
+.note {
+  font-size: 0.85rem;
+  color: #666;
+  margin-top: 8px;
+}
+
+@media (max-width: 760px) {
+  .staybay-details {
+    flex-direction: column;
+  }
+}

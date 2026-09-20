@@ -2,15 +2,15 @@ import "./Navbar.css";
 import { Icon } from "../assets/Icon";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { SITE_NAME } from "../config";
+import { SITE_NAME, STAYBAY_NAME } from "../config";
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const links = [
     { name: "Rent", path: "/properties" },
     { name: "Buy", path: "/properties" },
-    { name: "Sell", path: "#contact" },
-    { name: "Manage Property", path: "#contact" },
+    { name: STAYBAY_NAME, path: "/stays" },
+    { name: "List a Property", path: "/list-property" },
     { name: "About", path: "/about" },
   ];
 

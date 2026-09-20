@@ -1,11 +1,19 @@
 import { useState } from "react";
 import "./contactForm.css";
 import { buildWhatsAppLink } from "../utils/whatsapp";
-import { SITE_WHATSAPP_NUMBER } from "../config";
+import { SITE_WHATSAPP_NUMBER, SITE_NAME } from "../config";
 
 const ContactForm = ({ listing }) => {
+  const priceLine = listing
+    ? `₦${listing.price}${
+        listing.pricePeriod && listing.pricePeriod !== "one-time"
+          ? ` / ${listing.pricePeriod.replace("per ", "")}`
+          : ""
+      }`
+    : "";
+
   const defaultMessage = listing
-    ? `Hello, I'm interested in "${listing.name}" (${listing.address}). Could you share more details or a viewing schedule?`
+    ? `Hello, I'm interested in "${listing.name}" (${listing.address}, ${priceLine}). Could you share more details or a viewing schedule?`
     : "Hello, I'd like more information about this property.";
 
   const [form, setForm] = useState({
@@ -21,7 +29,7 @@ const ContactForm = ({ listing }) => {
     setForm((prev) => ({ ...prev, [name]: value }));
   };
 
-  const whatsappNumber = listing?.agent?.contact || SITE_WHATSAPP_NUMBER;
+  const whatsappNumber = SITE_WHATSAPP_NUMBER;
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -43,7 +51,7 @@ const ContactForm = ({ listing }) => {
 
   return (
     <div className="container">
-      <h2>Contact {listing?.agent?.name ? listing.agent.name : "Us"}</h2>
+      <h2>Contact {SITE_NAME}</h2>
 
       <form className="contact-form" onSubmit={handleSubmit}>
         <label htmlFor="name">Name:</label>

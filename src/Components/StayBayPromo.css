@@ -1,0 +1,54 @@
+.staybay-promo {
+  padding: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  background-color: #00092908;
+  border-radius: 24px;
+}
+
+.staybay-promo-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.staybay-promo-tag {
+  display: inline-block;
+  background-color: #7065f0;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 30px;
+  margin-bottom: 8px;
+}
+
+.staybay-promo-header h2 {
+  font-size: 22px;
+  color: #000929;
+  margin: 0 0 6px;
+  max-width: 480px;
+}
+
+.staybay-promo-header p {
+  color: #666;
+  font-size: 13.5px;
+  margin: 0;
+}
+
+.staybay-promo-link {
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: 14px;
+  color: #7065f0;
+  text-decoration: none;
+}
+
+.staybay-promo-link:hover {
+  text-decoration: underline;
+}

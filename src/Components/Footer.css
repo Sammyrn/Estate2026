@@ -7,33 +7,18 @@
   text-align: center;
 }
 
-.contact .input {
-  background-color: #fff;
-  border-radius: var(--radius-sm);
-  padding: 8px;
-  display: flex;
-  box-shadow: var(--color-border) 0px 2px 8px;
-}
-.contact .input input {
-  border: none;
-  outline: none;
-  font-size: 16px;
-  flex: 1;
-  padding: 0 8px;
-}
-.contact .input button {
+.contact-cta {
+  display: inline-block;
   background-color: var(--color-primary);
   color: #fff;
-  padding: 12px 28px;
-  outline: none;
-  border: none;
+  padding: 12px 32px;
   font-size: 15px;
   font-weight: 700;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  white-space: nowrap;
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  margin: 6px 0 14px;
 }
-.contact .input button:hover {
+.contact-cta:hover {
   background-color: var(--color-primary-dark);
 }
 
@@ -158,12 +143,8 @@
     flex-direction: column;
     text-align: center;
   }
-  .contact .input {
-    flex-direction: column;
+  .contact-cta {
     width: 100%;
     max-width: 360px;
-  }
-  .contact .input button {
-    margin-top: 8px;
   }
 }

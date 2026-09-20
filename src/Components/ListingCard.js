@@ -1,15 +1,25 @@
 import { Link } from "react-router-dom";
 // import "./ProductListings.css";
 import "./ListingCard.css";
+import complexes from "../data/complexes.json";
 
 const ListingCard = ({ item }) => {
   const imgSrc = item.images && item.images.length ? item.images[0] : "/house.jpeg";
-  const priceSuffix = item.status && item.status.toLowerCase().includes("rent") ? " /month" : "";
+  // Payment period is now a per-listing field (see data/listingsInfo.js ->
+  // pricePeriods) instead of guessed from the status text.
+  const priceSuffix =
+    item.pricePeriod && item.pricePeriod !== "one-time"
+      ? ` /${item.pricePeriod.replace("per ", "")}`
+      : "";
+  const complex = item.complexId ? complexes.find((c) => c.id === item.complexId) : null;
 
   return (
     <Link to={`/property/${item.id}`} style={{ textDecoration: "none", color: "inherit" }}>
       <div className="product-card">
-        <img src={imgSrc} className="product-img" alt={item.name} />
+        <div className="product-img-wrap">
+          <img src={imgSrc} className="product-img" alt={item.name} />
+          {complex && <span className="complex-badge">Part of {complex.name}</span>}
+        </div>
         <div className="product-details">
           <p className="price">
             <span>₦{item.price}</span>

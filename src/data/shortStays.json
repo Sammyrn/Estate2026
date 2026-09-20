@@ -1,0 +1,138 @@
+[
+  {
+    "id": 1,
+    "name": "Cozy 1-Bedroom Short-Stay Apartment",
+    "location": "Opolo",
+    "address": "14 Isaac Boro Street, Opolo, Yenagoa",
+    "neighborhood": "Quiet residential street, 5 minutes from the main Opolo roundabout.",
+    "propertyType": "1 Bedroom Apartment",
+    "bedrooms": 1,
+    "bathrooms": 1,
+    "maxGuests": 2,
+    "nightlyRate": "35,000",
+    "weekendRate": "45,000",
+    "otherRate": "Weekly rate: \u20a6200,000",
+    "minStay": "1 night",
+    "securityDeposit": "\u20a610,000, refundable at checkout",
+    "cleaningFee": "\u20a63,000",
+    "checkIn": "2:00 PM",
+    "checkOut": "11:00 AM",
+    "earlyCheckInLateCheckOut": "Available on request, subject to \u20a65,000 fee if guest arrives before 12pm.",
+    "availabilityNote": "Availability is confirmed via WhatsApp \u2014 message us with your dates and we'll respond within a few hours.",
+    "houseRules": [
+      "No parties/events",
+      "No smoking",
+      "Quiet hours",
+      "No unregistered guests"
+    ],
+    "additionalRules": "Please keep noise down after 10pm out of respect for neighbours.",
+    "amenities": [
+      "Fully furnished",
+      "Air conditioning",
+      "Wi-Fi / Internet",
+      "Generator / Backup power",
+      "Hot water",
+      "Kitchen",
+      "Parking"
+    ],
+    "includedInPrice": "Electricity, water, Wi-Fi, and cleaning on arrival.",
+    "notIncluded": "DSTV subscription top-up if requested beyond default channels.",
+    "description": "A cozy, fully furnished 1-bedroom apartment ideal for a short business trip or weekend getaway in Yenagoa. Close to shops and restaurants in Opolo.",
+    "images": [
+      "/house.jpeg",
+      "/house2.png"
+    ],
+    "isFeatured": true,
+    "latitude": 4.9302,
+    "longitude": 6.2701
+  },
+  {
+    "id": 2,
+    "name": "Modern 2-Bedroom Short-Stay Apartment",
+    "location": "Yenagoa",
+    "address": "3 Melford Okilo Road, Yenagoa",
+    "neighborhood": "Central Yenagoa, walking distance to the Government House axis.",
+    "propertyType": "2 Bedroom Apartment",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "maxGuests": 4,
+    "nightlyRate": "60,000",
+    "weekendRate": "75,000",
+    "otherRate": "",
+    "minStay": "2 nights",
+    "securityDeposit": "\u20a620,000, refundable at checkout",
+    "cleaningFee": "\u20a65,000",
+    "checkIn": "1:00 PM",
+    "checkOut": "12:00 PM",
+    "earlyCheckInLateCheckOut": "Not available.",
+    "availabilityNote": "Send your preferred dates on WhatsApp for confirmation.",
+    "houseRules": [
+      "No parties/events",
+      "No smoking",
+      "No pets",
+      "Children allowed"
+    ],
+    "additionalRules": "",
+    "amenities": [
+      "Fully furnished",
+      "Air conditioning",
+      "Wi-Fi / Internet",
+      "TV",
+      "DSTV / Streaming",
+      "Generator / Backup power",
+      "Hot water",
+      "Kitchen",
+      "Refrigerator",
+      "Parking",
+      "Security"
+    ],
+    "includedInPrice": "Electricity, water, Wi-Fi, DSTV, cleaning, and parking.",
+    "notIncluded": "Airport/park pickup (available on request at extra cost).",
+    "description": "A modern, centrally located 2-bedroom apartment great for small families or two couples travelling together. Secure compound with on-site parking.",
+    "images": [
+      "/house2.png"
+    ],
+    "isFeatured": true
+  },
+  {
+    "id": 3,
+    "name": "Guest House Studio Near Swali Market",
+    "location": "Swali",
+    "address": "Swali Market Road, Swali, Yenagoa",
+    "neighborhood": "Lively area close to Swali market and local eateries.",
+    "propertyType": "Self-contained",
+    "bedrooms": 0,
+    "bathrooms": 1,
+    "maxGuests": 2,
+    "nightlyRate": "20,000",
+    "weekendRate": "",
+    "otherRate": "",
+    "minStay": "1 night",
+    "securityDeposit": "",
+    "cleaningFee": "",
+    "checkIn": "12:00 PM",
+    "checkOut": "10:00 AM",
+    "earlyCheckInLateCheckOut": "",
+    "availabilityNote": "Message us on WhatsApp to check current availability.",
+    "houseRules": [
+      "No parties/events",
+      "No smoking",
+      "No pets"
+    ],
+    "additionalRules": "",
+    "amenities": [
+      "Fully furnished",
+      "Air conditioning",
+      "Wi-Fi / Internet",
+      "Prepaid electricity",
+      "Water supply"
+    ],
+    "includedInPrice": "Electricity and water.",
+    "notIncluded": "Wi-Fi data top-up beyond 5GB/day.",
+    "description": "A simple, affordable self-contained studio a short walk from Swali market \u2014 good for a quick overnight stay.",
+    "images": [
+      "/house.jpeg"
+    ],
+    "isFeatured": false
+  }
+]
